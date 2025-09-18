@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Discover El Hoceima</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url("https://i.pinimg.com/736x/ac/24/72/ac2472ca801375069f032658d5e718ab.jpg");
+        background-size: cover;
+        background-repeat: no-repeat;
+        color: #333;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 40px auto;
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        border: 2px solid #0d1d53;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #2a7a99, #0d1d53, #2a7a99);
+        border-radius: 20px 20px 0 0;
+      }
+
+      header {
+        text-align: center;
+        padding: 40px 0;
+        background: linear-gradient(
+          135deg,
+          rgba(42, 122, 153, 0.8),
+          rgba(13, 29, 83, 0.8)
+        );
+        border-radius: 15px;
+        margin-bottom: 40px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.7),
+          transparent
+        );
+      }
+
+      h1 {
+        font-family: "Helvetica", sans-serif;
+        font-size: 5rem;
+        background: -webkit-linear-gradient(#f8f8f8, #d1e8f0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+        letter-spacing: 3px;
+        margin-bottom: 15px;
+        position: relative;
+        display: inline-block;
+      }
+
+      h1::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, #fff, transparent);
+      }
+
+      .subtitle {
+        font-size: 1.8rem;
+        color: #fff;
+        margin-bottom: 25px;
+        font-weight: 300;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      }
+
+      .divider {
+        height: 3px;
+        width: 120px;
+        background: linear-gradient(to right, transparent, #fff, transparent);
+        margin: 25px auto;
+      }
+
+      .hero {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        margin-bottom: 50px;
+        align-items: center;
+      }
+
+      .hero-text {
+        flex: 1;
+        min-width: 300px;
+        padding: 25px;
+        background: rgba(240, 248, 255, 0.7);
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero-image {
+        flex: 1;
+        min-width: 300px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        transition: transform 0.5s;
+        border: 3px solid #2a7a99;
+      }
+      .free {
+        color: #ffffff;
+      }
+      .hero-image:hover {
+        transform: scale(1.03);
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .hero-image img:hover {
+        transform: scale(1.05);
+      }
+
+      h2 {
+        color: #2a7a99;
+        margin: 30px 0 20px;
+        font-size: 2.3rem;
+        border-left: 5px solid #2a7a99;
+        padding-left: 20px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      h3 {
+        color: #0d1d53;
+        margin: 20px 0 15px;
+        font-size: 1.8rem;
+      }
+
+      p {
+        margin-bottom: 25px;
+        font-size: 1.2rem;
+        color: #444;
+      }
+
+      .highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        margin: 50px 0;
+      }
+
+      .card {
+        flex: 1;
+        min-width: 250px;
+        background: linear-gradient(145deg, #f0f8ff, #e1f5fe);
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        transition: transform 0.4s, box-shadow 0.4s;
+        text-align: center;
+        border: 1px solid #2a7a99;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #2a7a99, #0d1d53);
+      }
+
+      .card:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .card i {
+        font-size: 3rem;
+        color: #2a7a99;
+        margin-bottom: 20px;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+      }
+
+      .card h3 {
+        color: #0d1d53;
+        margin-bottom: 15px;
+        font-size: 1.6rem;
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        margin: 50px 0;
+      }
+
+      .gallery-item {
+        height: 220px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+        transition: transform 0.4s, box-shadow 0.4s;
+        position: relative;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.08);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        z-index: 2;
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .gallery-item:hover img {
+        transform: scale(1.1);
+      }
+
+      .gallery-item::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 40%;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+        border-radius: 12px;
+      }
+
+      .cta {
+        text-align: center;
+        padding: 50px 30px;
+        background: linear-gradient(
+          135deg,
+          rgba(42, 122, 153, 0.9),
+          rgba(13, 29, 83, 0.9)
+        );
+        border-radius: 15px;
+        margin: 50px 0;
+        color: white;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.1) 0%,
+          transparent 70%
+        );
+        transform: rotate(30deg);
+      }
+
+      .cta h2 {
+        color: white;
+        border: none;
+        text-align: center;
+        padding: 0;
+        margin-bottom: 25px;
+        font-size: 2.5rem;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 15px 35px;
+        background: #fff;
+        color: #2a7a99;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: bold;
+        margin: 15px;
+        transition: all 0.4s;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        opacity: 0;
+        transform: translateY(20px);
+        cursor: pointer;
+      }
+
+      .btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(135deg, #2a7a99, #0d1d53);
+        transition: all 0.4s;
+        z-index: -1;
+        border-radius: 50px;
+      }
+
+      .btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+        color: white;
+        border-color: #fff;
+      }
+
+      .btn:hover::before {
+        width: 100%;
+      }
+
+      .cultural-section {
+        background: linear-gradient(
+          135deg,
+          rgba(240, 248, 255, 0.8),
+          rgba(225, 245, 254, 0.8)
+        );
+        border-radius: 15px;
+        padding: 30px;
+        margin: 50px 0;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border: 1px solid #2a7a99;
+      }
+
+      footer {
+        text-align: center;
+        padding: 30px;
+        margin-top: 50px;
+        color: #666;
+        border-top: 2px solid #ddd;
+        background: rgba(240, 248, 255, 0.7);
+        border-radius: 0 0 15px 15px;
+      }
+
+      .floating-element {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: rgba(42, 122, 153, 0.2);
+        border-radius: 50%;
+        filter: blur(20px);
+        z-index: -1;
+        animation: float 15s infinite ease-in-out;
+      }
+
+      .floating-element:nth-child(1) {
+        top: 10%;
+        left: 5%;
+        width: 120px;
+        height: 120px;
+        animation-delay: 0s;
+      }
+
+      .floating-element:nth-child(2) {
+        top: 70%;
+        right: 5%;
+        width: 80px;
+        height: 80px;
+        animation-delay: -5s;
+      }
+
+      .floating-element:nth-child(3) {
+        bottom: 15%;
+        left: 10%;
+        width: 60px;
+        height: 60px;
+        animation-delay: -10s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        25% {
+          transform: translate(20px, 30px) rotate(10deg);
+        }
+        50% {
+          transform: translate(-15px, 20px) rotate(-10deg);
+        }
+        75% {
+          transform: translate(10px, -15px) rotate(5deg);
+        }
+      }
+
+      /* Modal styles */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .modal-content {
+        background: linear-gradient(135deg, #f8f8f8, #e1f5fe);
+        padding: 40px;
+        border-radius: 15px;
+        max-width: 600px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        position: relative;
+        border: 3px solid #2a7a99;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 28px;
+        cursor: pointer;
+        color: #2a7a99;
+        transition: color 0.3s;
+      }
+
+      .close-modal:hover {
+        color: #0d1d53;
+      }
+
+      .modal-title {
+        color: #2a7a99;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 2rem;
+      }
+
+      .modal-text {
+        color: #444;
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 3.5rem;
+        }
+
+        .container {
+          margin: 20px;
+          padding: 25px;
+        }
+
+        .hero-text,
+        .hero-image {
+          min-width: 100%;
+        }
+
+        .btn {
+          padding: 12px 25px;
+          margin: 10px 5px;
+        }
+
+        .modal-content {
+          padding: 25px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <!-- Modal Structure -->
+    <div class="modal" id="infoModal">
+      <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2 class="modal-title" id="modalTitle">Modal Title</h2>
+        <div class="modal-text" id="modalText">
+          <!-- Content will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <header>
+        <h1>EL HOCEIMA</h1>
+        <div class="subtitle">The Pearl of the Mediterranean Coast</div>
+        <div class="divider"></div>
+        <p>Where the Rif Mountains meet the Azure Mediterranean</p>
+      </header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <h2>Discover the Hidden Gem of Morocco</h2>
+          <p>
+            Nestled between the majestic Rif Mountains and the sparkling
+            Mediterranean Sea, El Hoceima is one of Morocco's most breathtaking
+            destinations. With its unique blend of Berber culture, Spanish
+            heritage, and stunning natural beauty, this coastal paradise offers
+            an unforgettable experience.
+          </p>
+          <p>
+            The city's striking blue and white buildings contrast beautifully
+            with the azure waters and green mountains, creating a picturesque
+            setting that will captivate your heart.
+          </p>
+        </div>
+        <div class="hero-image">
+          <img
+            src="https://i.pinimg.com/736x/ac/24/72/ac2472ca801375069f032658d5e718ab.jpg"
+            alt="Coastal view of El Hoceima"
+          />
+        </div>
+      </section>
+
+      <section class="highlights">
+        <div class="card">
+          <i class="fas fa-sun"></i>
+          <h3>Perfect Climate</h3>
+          <p>
+            Enjoy a Mediterranean climate with over 300 sunny days per year and
+            perfect temperatures for outdoor activities.
+          </p>
+        </div>
+        <div class="card">
+          <i class="fas fa-umbrella-beach"></i>
+          <h3>Pristine Beaches</h3>
+          <p>
+            Discover some of the most beautiful and cleanest beaches in the
+            Mediterranean with crystal clear waters.
+          </p>
+        </div>
+        <div class="card">
+          <i class="fas fa-mountain"></i>
+          <h3>Mountain Adventures</h3>
+          <p>
+            Explore the stunning Rif Mountains with hiking trails that offer
+            breathtaking views of the coastline.
+          </p>
+        </div>
+        <div class="card">
+          <i class="fas fa-utensils"></i>
+          <h3>Local Cuisine</h3>
+          <p>
+            Indulge in delicious Amazigh and Mediterranean cuisine with fresh
+            seafood and local specialties.
+          </p>
+        </div>
+      </section>
+
+      <h2>Must-Visit Attractions</h2>
+      <p>
+        El Hoceima offers diverse experiences from relaxing on pristine beaches
+        to exploring cultural landmarks and natural wonders.
+      </p>
+
+      <div class="gallery">
+        <div class="gallery-item">
+          <img
+            src="https://i.pinimg.com/736x/38/7c/18/387c18f0c357066d5a7433b742972860.jpg"
+            alt="Quemado Beach"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://i.pinimg.com/1200x/42/a7/7d/42a77ddcd343b6a256b3137dc23027fb.jpg"
+            alt="Al Hoceima National Park"
+          />
+        </div>
+        <div class="gallery-item">
+          <img
+            src="https://i.pinimg.com/736x/9f/7c/63/9f7c63b0aa33e645aab55ac4122c5ea2.jpg"
+            alt="Spanish Mosque"
+          />
+        </div>
+      </div>
+
+      <section class="cultural-section">
+        <h2>Rich Cultural Heritage</h2>
+        <p>
+          El Hoceima is located in the heart of the Rif region, home to the
+          Amazigh (Berber) people who have maintained their unique language,
+          customs, and traditions for centuries. The city's architecture
+          reflects its history, with Spanish colonial influences evident in many
+          buildings.
+        </p>
+        <p>
+          Visit the traditional souks to experience local crafts, taste
+          authentic Moroccan cuisine, and listen to the melodic sounds of the
+          Tamazight language spoken by the friendly locals.
+        </p>
+      </section>
+
+      <section class="cta">
+        <h2>Begin Your Journey</h2>
+        <p class="free">
+          Experience the magic of El Hoceima for yourself. Whether you're
+          seeking adventure, relaxation, or cultural immersion, this
+          Mediterranean paradise has something for everyone.
+        </p>
+        <button class="btn" data-modal="travelGuide">Travel Guide</button>
+        <button class="btn" data-modal="bestTime">Best Time to Visit</button>
+        <button class="btn" data-modal="localExperiences">
+          Local Experiences
+        </button>
+      </section>
+
+      <footer>
+        <p><strong>Coded By Nadine Haragua</strong></p>
+        <p>
+          Experience the beauty of the Rif Mountains and the Mediterranean Sea
+        </p>
+      </footer>
+    </div>
+
+    <script>
+      // Content for modals
+      const modalContent = {
+        travelGuide: {
+          title: "El Hoceima Travel Guide",
+          text: `<p>El Hoceima is easily accessible by air through Cherif Al Idrissi Airport, which receives flights from major Moroccan cities and some European destinations. Once you arrive, here's what you need to know:</p>
+          <h3>Getting Around</h3>
+          <p>The city is best explored on foot, especially the coastal areas. For longer distances, petit taxis (small taxis) are readily available and affordable. For exploring the surrounding areas, consider renting a car or hiring a taxi for the day.</p>
+          <h3>Accommodation</h3>
+          <p>El Hoceima offers a range of accommodation options from luxury hotels with sea views to more modest guesthouses. The best areas to stay are near the beachfront for easy access to the sea and restaurants.</p>
+          <h3>Must-See Places</h3>
+          <ul>
+            <li>Playa Quemado - The city's main beach with golden sands and clear waters</li>
+            <li>Al Hoceima National Park - A protected area with diverse flora and fauna</li>
+            <li>The Spanish Mosque - Offering panoramic views of the city and bay</li>
+            <li>Cala Bonita - A picturesque cove perfect for swimming and snorkeling</li>
+          </ul>`,
+        },
+        bestTime: {
+          title: "Best Time to Visit El Hoceima",
+          text: `<p>El Hoceima enjoys a Mediterranean climate with mild, wet winters and hot, dry summers. The best time to visit depends on your preferences:</p>
+          <h3>Spring (April to June)</h3>
+          <p>This is arguably the best time to visit. Temperatures are pleasant (18-25°C), the landscape is green and blooming from winter rains, and the sea is warming up. It's perfect for hiking and outdoor activities.</p>
+          <h3>Summer (July to September)</h3>
+          <p>Peak tourist season with hot temperatures (25-30°C) and minimal rainfall. The sea is perfect for swimming, but beaches can be crowded. Evenings are pleasantly cool.</p>
+          <h3>Autumn (October to November)</h3>
+          <p>Another excellent time to visit. The sea is still warm from summer, crowds have diminished, and temperatures are comfortable for exploring.</p>
+          <h3>Winter (December to March)</h3>
+          <p>The low season with cooler temperatures (10-16°C) and more rainfall. While not ideal for beach activities, it's a great time to experience local culture without crowds and enjoy lower prices.</p>
+          <p>Note: If you plan to hike in the Rif Mountains, the best months are April-June and September-October when temperatures are moderate.</p>`,
+        },
+        localExperiences: {
+          title: "Authentic Local Experiences",
+          text: `<p>To truly experience El Hoceima beyond the tourist attractions, consider these authentic local experiences:</p>
+          <h3>Traditional Hammam</h3>
+          <p>Visit a public bathhouse for the traditional Moroccan hammam experience. This is not just about cleansing but also a social ritual deeply embedded in local culture.</p>
+          <h3>Local Markets (Souks)</h3>
+          <p>Explore the vibrant souks where you can find fresh local produce, spices, traditional crafts, and everyday items. Don't miss the weekly markets in nearby villages for an even more authentic experience.</p>
+          <h3>Amazigh Cooking Class</h3>
+          <p>Learn to prepare traditional Rif dishes like "Baddaz" (a meat and vegetable stew) or seafood tagine. Many local families offer cooking experiences that include shopping for ingredients at the market.</p>
+          <h3>Traditional Music and Dance</h3>
+          <p>Experience Amazigh musical traditions, particularly the Ahidus dance performed in circles with rhythmic movements and chanting. Look for local festivals or cultural events during your visit.</p>
+          <h3>Fishing with Locals</h3>
+          <p>Arrange to go out with local fishermen early in the morning to experience traditional fishing methods and maybe even help bring in the catch of the day.</p>
+          <h3>Mint Tea Ceremony</h3>
+          <p>Participate in the traditional preparation and serving of Moroccan mint tea, which is an important social ritual and symbol of hospitality.</p>`,
+        },
+      };
+
+      // Enhanced animations for page elements
+      document.addEventListener("DOMContentLoaded", function () {
+        const cards = document.querySelectorAll(".card");
+        const galleryItems = document.querySelectorAll(".gallery-item");
+        const ctaButtons = document.querySelectorAll(".btn");
+        const modal = document.getElementById("infoModal");
+        const closeModal = document.querySelector(".close-modal");
+        const modalTitle = document.getElementById("modalTitle");
+        const modalText = document.getElementById("modalText");
+
+        // Animate cards on load
+        cards.forEach((card, index) => {
+          setTimeout(() => {
+            card.style.opacity = 1;
+            card.style.transform = "translateY(0)";
+          }, 200 * index);
+        });
+
+        // Add animation to CTA buttons
+        ctaButtons.forEach((button, index) => {
+          setTimeout(() => {
+            button.style.opacity = 1;
+            button.style.transform = "translateY(0)";
+          }, 600 + index * 200);
+        });
+
+        // Add parallax effect to background
+        window.addEventListener("scroll", function () {
+          const scrollY = window.scrollY;
+          document.body.style.backgroundPosition = `center ${scrollY * 0.5}px`;
+        });
+
+        // Modal functionality
+        ctaButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            const modalType = this.getAttribute("data-modal");
+            if (modalContent[modalType]) {
+              modalTitle.textContent = modalContent[modalType].title;
+              modalText.innerHTML = modalContent[modalType].text;
+              modal.style.display = "flex";
+            }
+          });
+        });
+
+        // Close modal when clicking on X
+        closeModal.addEventListener("click", function () {
+          modal.style.display = "none";
+        });
+
+        // Close modal when clicking outside content
+        window.addEventListener("click", function (event) {
+          if (event.target === modal) {
+            modal.style.display = "none";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
